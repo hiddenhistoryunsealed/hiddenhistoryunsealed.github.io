@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Hidden History - sign-in</title>
+<style>body{margin:0;background:#0a0b0e;color:#ece2cc;font:17px/1.6 Georgia,serif}main{max-width:640px;margin:0 auto;padding:56px 24px}h1{color:#d6b26a;font-weight:normal}</style>
+</head>
+<body>
+<main>
+<h1>Finishing sign-in...</h1>
+<p id="msg">Passing the sign-in back to the Hidden History Desktop Uploader running on this computer.
+This page stores nothing and sends nothing anywhere else.</p>
+</main>
+<script>
+// Facebook returns here after sign-in; hand the one-time reply to the desktop tool listening on this computer only.
+var q = window.location.search;
+if (q && (q.indexOf("code=") >= 0 || q.indexOf("error") >= 0)) {
+  window.location.replace("http://127.0.0.1:8766/callback" + q);
+} else {
+  document.getElementById("msg").textContent = "Nothing to do here. Start the sign-in from the desktop tool.";
+}
+</script>
+</body>
+</html>
